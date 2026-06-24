@@ -53,7 +53,7 @@ ZONE_WEIGHTS = {
     "putaway":      {"zone": 25, "edge": 75},    
 }
 
-# endregion
+# endregion #
 
 def welcome():
     print("\n*** Welcome to At-Bat Simulator -- ABSim v0.04 ***")
