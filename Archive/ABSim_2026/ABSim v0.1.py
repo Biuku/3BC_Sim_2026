@@ -103,18 +103,22 @@ def weighted_pick(weight_dict):
     )[0]
     """
 
+## Choose Actual Pitch is the primary 'engine'
 def choose_actual_pitch(balls, strikes):
     situation = get_situation(balls, strikes)
     pitch = weighted_pick(PITCH_WEIGHTS[situation])
     zone = weighted_pick(ZONE_WEIGHTS[situation])
     location = random.choice(ZONE_LOCATIONS if zone == "zone" else EDGE_LOCATIONS) ## Should refactor this to be more readable...
     
+    x = f"{pitch} {location}"
+    
     return f"{pitch} {location}", zone
+
 
 def build_options(actual, n=3):
     all_locations = ZONE_LOCATIONS + EDGE_LOCATIONS
-    options= {actual}
-    
+    options= {actual} ## I don't see any reason why this is a dict and not a list
+     
     while len(options) < n:
         pitch = random.choice(list( PITCH_TYPES.keys() ))
         location = random.choice(all_locations)
@@ -122,7 +126,7 @@ def build_options(actual, n=3):
     
     options = list(options)
     random.shuffle(options)
-    
+   
     return options
 
 
