@@ -1,6 +1,8 @@
-""" Dec 16, 2026 -- THIRD-BASE COACH SIMULATOR. A project to train 3B-C decision making in high school baseball, using PyGame.
+""" Dec 19, 2026 -- THIRD-BASE COACH SIMULATOR. A project to train 3B-C decision making in high school baseball, using PyGame.
 Rung 2
 """
+
+from settings import core_settings
 
 from collections import namedtuple
 import sys
@@ -12,6 +14,12 @@ throw_s = 1.0
 
 runner_ftps = 22.5
 base_ft = 90
+
+coord_home = core_settings.coord_home
+coord_two_b = core_settings.coord_two_b
+coord_one_b = core_settings.coord_one_b
+coord_three_b = core_settings.coord_three_b
+
 
 Player = namedtuple("Player", ["name", "runner_ftps", "batted_ball_s", "fielding_s", "throw_s"])
 
@@ -58,7 +66,13 @@ for k, v in sorted_play_dict.items():
 
 print(f"\nOutcome: Runner is {play_r0_outcome}\n\n")
 
-
+### TEST -- PRINT BASE COORD ###
+print("\n")
+print(f"Home: {coord_home}")
+print(f"1B: {coord_one_b}")
+print(f"2B: {coord_two_b}")
+print(f"3B: {coord_three_b}")
+print("\n\n")
 
 
 # region
